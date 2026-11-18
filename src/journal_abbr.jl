@@ -65,6 +65,7 @@ journal_abbreviations = Dict(
     "sovast" => "Soviet Astronomy",
     "ssr" => "Space Science Reviews",
     "zap" => "Zeitschrift fuer Astrophysik",
+    "rev. mod. phys." => "Reviews of Modern Physics",
 )
 
 journal_fullnames = Dict(lowercase(value) => key for (key, value) in journal_abbreviations)
