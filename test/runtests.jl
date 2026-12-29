@@ -42,6 +42,20 @@ using BibliographyFormatter, Test, ReferenceTests
     @test BibliographyFormatter.journal_name("\\apj") == "The Astrophysical Journal"
     @test BibliographyFormatter.journal_name("Physical Review Letters", fullname=false) == "\\prl"
 
+    # Test nonconsecutive page ranges
+    mktempdir() do dir
+        write(joinpath(dir, "pages.bib"), """
+            @article{sample,
+                author = {Example, A.},
+                title = {Sample},
+                journal = {Journal},
+                year = {2024},
+                pages = {10--12, 15, 20--22}
+            }
+            """)
+        @test occursin("{10 - 12, 15, 20 - 22}", bib_formatter(dir, ["pages"]))
+    end
+
     # Test main function
     @test_reference "../example/output.bibtex" bib_formatter(source_path, fields)
 
