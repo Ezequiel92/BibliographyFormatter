@@ -290,7 +290,7 @@ function bib_formatter(
                 if field == "pages"
                     numbers = filter(!isempty, strip.(split(new_bib[key].in.pages, "-")))
                     if length(numbers) > 1
-                        new_bib[key].fields[field] = "$(numbers[1]) - $(numbers[2])"
+                        new_bib[key].fields[field] = join(numbers, " - ")
                     end
                 end
 
